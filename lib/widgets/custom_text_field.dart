@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class CustomTextField extends StatelessWidget {
   final String placeholder;
@@ -9,7 +9,8 @@ class CustomTextField extends StatelessWidget {
   final TextEditingController controller;
   final TextInputType type;
 
-  const CustomTextField({super.key, 
+  const CustomTextField({
+    super.key,
     required this.placeholder,
     required this.icon,
     required this.controller,
@@ -26,19 +27,22 @@ class CustomTextField extends StatelessWidget {
       controller: controller,
       keyboardType: type,
       decoration: InputDecoration(
-          prefixIcon: Icon(icon),
-          hintText: placeholder,
-          contentPadding: const EdgeInsets.only(top: 14),
-          enabledBorder: OutlineInputBorder(
-              borderSide: BorderSide(
-                  color: primaryColor
-                      ?? Theme.of(context).primaryColor,
-                  width: 2.0)),
-          focusedBorder: OutlineInputBorder(
-              borderSide: BorderSide(
-                  color: accentColor ??
-                      Theme.of(context).colorScheme.secondary,
-                  width: 1.0))),
+        prefixIcon: Icon(icon),
+        hintText: placeholder,
+        contentPadding: const EdgeInsets.only(top: 14),
+        enabledBorder: OutlineInputBorder(
+          borderSide: BorderSide(
+            color: primaryColor ?? Theme.of(context).primaryColor,
+            width: 2.0,
+          ),
+        ),
+        focusedBorder: OutlineInputBorder(
+          borderSide: BorderSide(
+            color: accentColor ?? Theme.of(context).colorScheme.secondary,
+            width: 1.0,
+          ),
+        ),
+      ),
     );
   }
 }

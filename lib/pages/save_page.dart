@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:todoapp_08/models/todo_model.dart';
 import 'package:todoapp_08/todos_bloc.dart';
 import 'package:todoapp_08/widgets/custom_text_field.dart';
@@ -19,7 +19,7 @@ class SavePage extends StatelessWidget {
   Widget build(BuildContext context) {
     final Todo todo = ModalRoute.of(context)!.settings.arguments == null
         ? Todo.empty()
-        : ModalRoute.of(context)!.settings.arguments  as Todo;
+        : ModalRoute.of(context)!.settings.arguments as Todo;
 
     if (todo.id != 0) {
       nameEC.text = todo.name;
@@ -29,46 +29,36 @@ class SavePage extends StatelessWidget {
     }
 
     return Scaffold(
-      appBar: AppBar(
-        title: Text(todo.id == 0 ? "Crear Todo" : todo.name),
-      ),
+      appBar: AppBar(title: Text(todo.id == 0 ? "Crear Todo" : todo.name)),
       body: Card(
-          child: Column(
-        children: [
-          CustomTextField(
-            placeholder: "Nombre",
-            icon: Icons.list,
-            controller: nameEC,
-          ),
-          const SizedBox(
-            height: 15,
-          ),
-          CustomTextField(
-            placeholder: "Description",
-            icon: Icons.description,
-            controller: descriptionEC,
-          ),
-          const SizedBox(
-            height: 15,
-          ),
-          CustomTextField(
-            placeholder: "Completado",
-            icon: Icons.check,
-            controller: completeEC,
-          ),
-          const SizedBox(
-            height: 15,
-          ),
-          CustomTextField(
-            placeholder: "Prioridad",
-            icon: Icons.star,
-            type: TextInputType.number,
-            controller: priorityEC,
-          ),
-          const SizedBox(
-            height: 15,
-          ),
-          ElevatedButton(
+        child: Column(
+          children: [
+            CustomTextField(
+              placeholder: "Nombre",
+              icon: Icons.list,
+              controller: nameEC,
+            ),
+            const SizedBox(height: 15),
+            CustomTextField(
+              placeholder: "Description",
+              icon: Icons.description,
+              controller: descriptionEC,
+            ),
+            const SizedBox(height: 15),
+            CustomTextField(
+              placeholder: "Completado",
+              icon: Icons.check,
+              controller: completeEC,
+            ),
+            const SizedBox(height: 15),
+            CustomTextField(
+              placeholder: "Prioridad",
+              icon: Icons.star,
+              type: TextInputType.number,
+              controller: priorityEC,
+            ),
+            const SizedBox(height: 15),
+            ElevatedButton(
               child: Text(todo.id == 0 ? "Insertar" : "Actualizar"),
               onPressed: () {
                 todo.name = nameEC.text;
@@ -87,11 +77,13 @@ class SavePage extends StatelessWidget {
                 }
 
                 Navigator.pop(context);
-               /* Navigator.pushNamedAndRemoveUntil(
+                /* Navigator.pushNamedAndRemoveUntil(
                     context, ListPage.ROUTE, (route) => false);*/
-              })
-        ],
-      )),
+              },
+            ),
+          ],
+        ),
+      ),
     );
   }
 }
